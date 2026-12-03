@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Games — A Tiny Arcade</title>
+  <meta name="description" content="A small collection of hand-built browser games: Lumen Link, Prism, Word Garden, and Neon Flow." />
+  <style>
+    :root {
+      --bg: #070b16;
+      --surface: #0d1424;
+      --surface-hover: #131c33;
+      --text: #e5ecff;
+      --text-dim: #8b98b8;
+      --accent: #67e8f9;
+      --accent2: #fbbf24;
+      --border: #1c2740;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(1200px 600px at 50% -10%, #101b38 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 24px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    header h1 {
+      font-size: 2.4rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #67e8f9, #fbbf24);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header p { color: var(--text-dim); font-size: 1.05rem; margin: 0 0 36px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+    }
+    a.card:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .card .icon {
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1.2rem; }
+    .card p { margin: 0; color: var(--text-dim); font-size: 0.92rem; line-height: 1.45; }
+    .foot { margin-top: 40px; color: var(--text-dim); font-size: 0.85rem; }
+    .foot a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>A Tiny Arcade</h1>
+      <p>A small collection of hand-built browser games. No installs, no accounts — click to play.</p>
+    </header>
+
+    <div class="grid">
+      <a class="card" href="games/lumen-link/">
+        <div class="icon">💡</div>
+        <h2>Lumen Link</h2>
+        <p>Rotate circuit tiles until light reaches every node.</p>
+      </a>
+
+      <a class="card" href="games/prism/">
+        <div class="icon">🔮</div>
+        <h2>Prism</h2>
+        <p>Guide colored laser beams to their matching targets with optical elements.</p>
+      </a>
+
+      <a class="card" href="games/word-garden/">
+        <div class="icon">🌱</div>
+        <h2>Word Garden</h2>
+        <p>Connect letters to grow words and make flowers bloom.</p>
+      </a>
+
+      <a class="card" href="games/neon-flow/">
+        <div class="icon">⚡</div>
+        <h2>Neon Flow</h2>
+        <p>A cyberpunk Flow Free–style puzzle — connect the circuit.</p>
+      </a>
+    </div>
+
+    <p class="foot">
+      Built by <a href="https://github.com/carmenvande">carmenvande</a> &middot;
+      <a href="https://github.com/carmenvande/games">View source</a>
+    </p>
+  </div>
+</body>
+</html>
