@@ -4,7 +4,9 @@ A polished, cyberpunk-themed Flow Free style puzzle game. Connect matching energ
 
 ## Play Now
 
-Open `index.html` directly in any modern browser, or serve with a static server:
+**Live demo:** https://carmenvande.github.io/games/arcade/neon-flow/
+
+Or run locally — open `index.html` directly in any modern browser, or serve with a static server:
 
 ```bash
 # Python 3
@@ -86,8 +88,8 @@ No build step required. Edit files directly:
 Run the Playwright smoke test:
 
 ```bash
-cd /home/cvand/ai/games/neon-flow
-/home/cvand/ai/games/.venv/bin/python3 test/smoke.py
+cd arcade/neon-flow
+python3 test/smoke.py
 ```
 
 Screenshots saved to `/tmp/opencode/neon-flow/`.

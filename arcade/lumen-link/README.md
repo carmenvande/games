@@ -2,9 +2,11 @@
 
 A small, self-contained browser puzzle about rotating circuit tiles until light reaches every node.
 
-## Play
+## Play Now
 
-Open `index.html` directly in a modern browser, or serve the folder:
+**Live demo:** https://carmenvande.github.io/games/arcade/lumen-link/
+
+Or run locally — open `index.html` directly in a modern browser, or serve the folder:
 
 ```bash
 npm start

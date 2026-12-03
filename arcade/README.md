@@ -17,7 +17,7 @@ A collection of browser-based puzzle games built with pure HTML, CSS, and JavaSc
 # Serve all games
 python3 -m http.server 8080
 
-# Then visit http://localhost:8080/games/
+# Then visit http://localhost:8080/arcade/
 # Or open any game's index.html directly
 ```
 
@@ -38,6 +38,6 @@ Each game is self-contained in its own folder with:
 
 Run tests for any game:
 ```bash
-cd games/<game-name>
+cd arcade/<game-name>
 python3 test/smoke.py
 ```

@@ -4,7 +4,9 @@ A cozy, cheerful word-finding game where connecting letters makes flowers bloom 
 
 ## Play Now
 
-Open `index.html` directly in any modern browser, or serve with a static server:
+**Live demo:** https://carmenvande.github.io/games/arcade/word-garden/
+
+Or run locally — open `index.html` directly in any modern browser, or serve with a static server:
 
 ```bash
 # Python 3
@@ -83,8 +85,8 @@ No build step required. Edit files directly:
 Run the Playwright smoke test:
 
 ```bash
-cd /home/cvand/ai/games/word-garden
-/home/cvand/ai/games/.venv/bin/python3 test/smoke.py
+cd arcade/word-garden
+python3 test/smoke.py
 ```
 
 Screenshots saved to `/tmp/opencode/word-garden/`.

@@ -2,9 +2,11 @@
 
 A tiny browser puzzle about placing optical elements to guide colored laser beams from sources to matching targets.
 
-## Play
+## Play Now
 
-Open `index.html` directly in a modern browser, or serve the folder:
+**Live demo:** https://carmenvande.github.io/games/arcade/prism/
+
+Or run locally — open `index.html` directly in a modern browser, or serve the folder:
 
 ```bash
 python3 -m http.server 8080
@@ -109,7 +111,7 @@ Progress and best scores persist in `localStorage`.
 Run the browser smoke test (requires Python, Playwright, Chromium):
 
 ```bash
-cd /home/cvand/ai/games/prism
+cd arcade/prism
 python3 test/smoke.py
 ```
 

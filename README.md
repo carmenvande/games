@@ -5,7 +5,7 @@ A collection of browser-based puzzle games built with vanilla HTML, CSS, and Jav
 ## Structure
 
 ```
-games/
+arcade/
 ├── lumen-link/      # Neon circuit rotation puzzle
 ├── prism/           # Optical laser placement puzzle
 ├── word-garden/     # Cute garden word search
@@ -27,8 +27,8 @@ games/
 # Serve locally
 python3 -m http.server 8080
 
-# Open http://localhost:8080/games/ to browse all games
-# Or open any games/<name>/index.html directly in your browser
+# Open http://localhost:8080/arcade/ to browse all games
+# Or open any arcade/<name>/index.html directly in your browser
 ```
 
 ## Development
