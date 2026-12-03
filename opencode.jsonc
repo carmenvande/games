@@ -1,0 +1,5 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Free default for new sessions in this workspace.
+  "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+}

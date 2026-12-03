@@ -1,0 +1,11 @@
+{
+  "name": "lumen-link",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tiny neon circuit puzzle for the browser.",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node test/engine.test.js",
+    "test:browser": "python3 test/browser_smoke.py"
+  }
+}

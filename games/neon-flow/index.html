@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d1b2a" />
+    <meta name="description" content="Neon Flow — Connect matching energy nodes to complete the circuit. A Flow Free style puzzle game with a cyberpunk aesthetic." />
+    <title>Neon Flow — Connect the Circuit</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1b2a'/%3E%3Ccircle cx='18' cy='18' r='6' fill='%2300ffc8'/%3E%3Ccircle cx='46' cy='46' r='6' fill='%2300ffc8'/%3E%3Cpath d='M24 18h14v14' fill='none' stroke='%2300ffc8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Neon Flow home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <circle cx="14" cy="14" r="5" fill="#00ffc8" filter="url(#glow)"/>
+              <circle cx="34" cy="34" r="5" fill="#00ffc8" filter="url(#glow)"/>
+              <path d="M19 14h10v10" fill="none" stroke="#00ffc8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+              <defs>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="2" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-name">NEON<span>FLOW</span></span>
+        </a>
+
+        <div class="top-actions">
+          <button class="icon-button" id="sound-toggle" type="button" aria-label="Mute sound" aria-pressed="false" title="Toggle sound (M)">
+            <svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5L6 9H3v6h3l5 4V5Z" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+            </svg>
+            <svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5L6 9H3v6h3l5 4V5Z" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+            </svg>
+          </button>
+          <button class="quiet-button" id="help-button" type="button" aria-label="How to play">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v.01M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
+            </svg>
+            How to Play
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow"><span aria-hidden="true">⚡</span> Connect the energy nodes</p>
+            <h1 id="page-title">Complete the <em>circuit</em>.</h1>
+          </div>
+          <div class="hero-progress" aria-label="Circuit progress">
+            <div class="progress-copy">
+              <span>Circuits completed</span>
+              <strong id="overall-progress">0 / 10</strong>
+            </div>
+            <div class="progress-track"><span id="overall-progress-bar"></span></div>
+          </div>
+        </section>
+
+        <div class="game-layout">
+          <aside class="panel level-panel" aria-labelledby="levels-heading">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">Select a circuit</p>
+                <h2 id="levels-heading">Levels</h2>
+              </div>
+              <span class="count-badge" id="level-count">10</span>
+            </div>
+            <ol class="level-list" id="level-list"></ol>
+            <div class="level-tip">
+              <span class="tip-node" aria-hidden="true"></span>
+              <p>Connect all nodes. Fill every cell. No crossing paths.</p>
+            </div>
+            <button class="primary-button" id="endless-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m8-8H4"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              Endless Grid
+            </button>
+          </aside>
+
+          <section class="board-area" aria-labelledby="level-title">
+            <div class="board-header">
+              <div class="level-heading">
+                <p class="panel-kicker" id="level-kicker">Circuit 1</p>
+                <h2 id="level-title">Boot Sequence</h2>
+              </div>
+              <div class="metrics">
+                <div class="metric">
+                  <span>Moves</span>
+                  <strong id="moves-value">0</strong>
+                </div>
+                <div class="metric">
+                  <span>Best</span>
+                  <strong id="best-value">—</strong>
+                </div>
+                <div class="metric metric-time">
+                  <span>Time</span>
+                  <strong id="time-value">0:00</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="board-frame">
+              <div class="board-corner corner-tl" aria-hidden="true"></div>
+              <div class="board-corner corner-tr" aria-hidden="true"></div>
+              <div class="board-corner corner-bl" aria-hidden="true"></div>
+              <div class="board-corner corner-br" aria-hidden="true"></div>
+
+              <div id="board" class="board" role="grid" aria-label="Circuit grid"></div>
+
+              <div class="path-layer" id="path-layer" aria-hidden="true"></div>
+
+              <div class="win-overlay" id="win-overlay" hidden>
+                <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="win-title">
+                  <div class="win-symbol" aria-hidden="true">
+                    <svg viewBox="0 0 64 64">
+                      <circle cx="32" cy="32" r="24" fill="none" stroke="#00ffc8" stroke-width="3" filter="url(#win-glow)"/>
+                      <path d="M20 32l8 8 16-16" fill="none" stroke="#00ffc8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#win-glow)"/>
+                      <defs>
+                        <filter id="win-glow" x="-50%" y="-50%" width="200%" height="200%">
+                          <feGaussianBlur stdDeviation="3" result="blur"/>
+                          <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                          </feMerge>
+                        </filter>
+                      </defs>
+                    </svg>
+                  </div>
+                  <p class="panel-kicker">Circuit stabilized</p>
+                  <h3 id="win-title">Connection Complete</h3>
+                  <div class="win-stats" id="win-stats"></div>
+                  <div class="win-actions">
+                    <button class="primary-button" id="next-level-button" type="button">Next Circuit</button>
+                    <button class="secondary-button" id="replay-button" type="button">Replay</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="perfect-overlay" id="perfect-overlay" hidden>
+                <div class="perfect-card" role="dialog" aria-modal="true" aria-labelledby="perfect-title">
+                  <div class="perfect-symbol" aria-hidden="true">⚡</div>
+                  <p class="panel-kicker">Optimal route found</p>
+                  <h3 id="perfect-title">Perfect Connection!</h3>
+                  <p class="perfect-text">Minimum moves achieved.</p>
+                  <div class="perfect-actions">
+                    <button class="primary-button" id="perfect-next-button" type="button">Next Circuit</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="board-controls">
+              <div class="control-buttons">
+                <button class="secondary-button" id="undo-button" type="button" title="Undo last move (U)" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 7M4 4v6h6" /></svg>
+                  Undo
+                </button>
+                <button class="secondary-button" id="restart-button" type="button" title="Restart circuit (R)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" /></svg>
+                  Restart
+                </button>
+                <button class="secondary-button" id="hint-button" type="button" title="Show hint (H)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-1 .7-1.5 1.5-1.5 2.5h-4c0-1-.5-1.8-1.5-2.5Z" /></svg>
+                  Hint
+                </button>
+              </div>
+              <p class="keyboard-hint"><kbd>Arrows</kbd> move <span>·</span> <kbd>Enter/Space</kbd> start path <span>·</span> <kbd>U</kbd> undo <span>·</span> <kbd>R</kbd> restart <span>·</span> <kbd>H</kbd> hint <span>·</span> <kbd>M</kbd> mute</p>
+            </div>
+          </section>
+
+          <aside class="panel guide-panel" aria-labelledby="guide-heading">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">Protocol</p>
+                <h2 id="guide-heading">Establish Flow</h2>
+              </div>
+              <span class="guide-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z"/><path d="M8 12l3 3 7-7"/></svg>
+              </span>
+            </div>
+
+            <ol class="steps">
+              <li>
+                <span class="step-number">01</span>
+                <div><strong>Tap a node</strong><p>Click or tap any colored energy node to begin a connection.</p></div>
+              </li>
+              <li>
+                <span class="step-number">02</span>
+                <div><strong>Drag to draw</strong><p>Drag across adjacent cells to trace a path. Paths cannot cross or overlap.</p></div>
+              </li>
+              <li>
+                <span class="step-number">03</span>
+                <div><strong>Reach the match</strong><p>Connect to the matching colored node. Fill every cell to stabilize the circuit.</p></div>
+              </li>
+            </ol>
+
+            <div class="scoring">
+              <h3>Efficiency Rating</h3>
+              <ul class="score-list">
+                <li><span>Perfect</span><strong>Minimum moves</strong></li>
+                <li><span>Efficient</span><strong>≤ Best + 10%</strong></li>
+                <li><span>Complete</span><strong>Circuit closed</strong></li>
+              </ul>
+            </div>
+
+            <div class="keyboard-card">
+              <p>Keyboard Controls</p>
+              <div><kbd>↑ ↓ ← →</kbd><span>Navigate cursor</span></div>
+              <div><kbd>Enter / Space</kbd><span>Start/extend path</span></div>
+              <div><kbd>Esc</kbd><span>Cancel path</span></div>
+              <div><kbd>U</kbd><span>Undo last segment</span> <kbd>R</kbd><span>Restart</span> <kbd>H</kbd><span>Hint</span></div>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <footer>
+        <span>Compiled with precision. No external dependencies.</span>
+        <span class="footer-status"><i></i> Pure HTML, CSS &amp; JS</span>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+      <button class="dialog-close" id="close-help-button" type="button" aria-label="Close instructions">×</button>
+      <p class="panel-kicker">Welcome to Neon Flow</p>
+      <h2 id="help-title">Connect the Energy Nodes</h2>
+      <p>Trace paths between matching colored nodes to complete each circuit. Every cell must be filled. Paths cannot cross.</p>
+      <h3>How to Play</h3>
+      <ul>
+        <li><strong>Click/tap a node</strong> to start a connection, then drag to adjacent cells.</li>
+        <li><strong>Mouse/Touch:</strong> Drag from a node to draw. Release on matching node to complete.</li>
+        <li><strong>Keyboard:</strong> Arrow keys move cursor. <kbd>Enter</kbd> or <kbd>Space</kbd> starts/extends a path. <kbd>Esc</kbd> cancels.</li>
+        <li>Paths cannot cross other paths or pass through other nodes.</li>
+        <li>Every cell on the grid must be filled to complete the circuit.</li>
+      </ul>
+      <h3>Scoring</h3>
+      <ul>
+        <li><strong>Moves:</strong> Each cell entered counts as one move. Fewer is better.</li>
+        <li><strong>Perfect:</strong> Complete the circuit in the theoretical minimum moves.</li>
+        <li><strong>Best:</strong> Your personal record for each circuit is saved.</li>
+      </ul>
+      <h3>Modes</h3>
+      <ul>
+        <li><strong>10 Circuits:</strong> Hand-crafted puzzles from 5×5 to 9×9 grids.</li>
+        <li><strong>Endless Grid:</strong> Procedural puzzles with increasing difficulty.</li>
+      </ul>
+      <p class="help-tip">💡 Stuck? Press <strong>H</strong> for a hint — it highlights the next step for one pair.</p>
+      <button class="primary-button" id="start-playing-button" type="button">Initialize Circuit</button>
+    </dialog>
+
+    <script src="js/game.js"></script>
+  </body>
+</html>

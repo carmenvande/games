@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#8fd694" />
+    <meta name="description" content="Word Garden — A cozy word-finding game where words make flowers bloom and garden friends visit." />
+    <title>Word Garden — Grow Words, Bloom Flowers</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e8f5e9'/%3E%3Cpath d='M32 12c-4 0-7 3-7 7s3 7 7 7 7-3 7-7-3-7-7-7Z' fill='%23ffb347'/%3E%3Ccircle cx='32' cy='19' r='2' fill='%238fd694'/%3E%3Cellipse cx='32' cy='44' rx='18' ry='8' fill='%23a8e6a3'/%3E%3Cpath d='M32 36c-5 0-9 3-9 7' fill='none' stroke='%2366bb6a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-decor" aria-hidden="true">
+      <div class="float-petal" style="--i:0"></div>
+      <div class="float-petal" style="--i:1"></div>
+      <div class="float-petal" style="--i:2"></div>
+      <div class="float-petal" style="--i:3"></div>
+      <div class="float-petal" style="--i:4"></div>
+      <div class="float-petal" style="--i:5"></div>
+    </div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Word Garden home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M24 8c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5Z" fill="#ffb347"/>
+              <circle cx="24" cy="13" r="1.5" fill="#8fd694"/>
+              <ellipse cx="24" cy="36" rx="14" ry="6" fill="#a8e6a3"/>
+              <path d="M24 30c-4 0-7 2-7 5" fill="none" stroke="#66bb6a" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">WORD<span>GARDEN</span></span>
+        </a>
+
+        <div class="top-actions">
+          <button class="icon-button" id="sound-toggle" type="button" aria-label="Mute sound" aria-pressed="false" title="Toggle sound (M)">
+            <svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5L6 9H3v6h3l5 4V5Z" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+            </svg>
+            <svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5L6 9H3v6h3l5 4V5Z" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+            </svg>
+          </button>
+          <button class="quiet-button" id="help-button" type="button" aria-label="How to play">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v.01M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
+            </svg>
+            How to play
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow"><span aria-hidden="true">🌱</span> Find words, grow a garden</p>
+            <h1 id="page-title">Connect letters to <em>make flowers bloom.</em></h1>
+          </div>
+          <div class="hero-progress" aria-label="Garden progress">
+            <div class="progress-copy">
+              <span>Garden beds completed</span>
+              <strong id="overall-progress">0 / 8</strong>
+            </div>
+            <div class="progress-track"><span id="overall-progress-bar"></span></div>
+          </div>
+        </section>
+
+        <div class="game-layout">
+          <aside class="panel level-panel" aria-labelledby="levels-heading">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">Choose a garden bed</p>
+                <h2 id="levels-heading">Levels</h2>
+              </div>
+              <span class="count-badge" id="level-count">08</span>
+            </div>
+            <ol class="level-list" id="level-list"></ol>
+            <div class="level-tip">
+              <span class="tip-sprout" aria-hidden="true"></span>
+              <p>Every bed has a target score. Find longer words for bonus nectar!</p>
+            </div>
+            <button class="primary-button" id="endless-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m8-8H4"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              Endless Meadow
+            </button>
+          </aside>
+
+          <section class="board-area" aria-labelledby="level-title">
+            <div class="board-header">
+              <div class="level-heading">
+                <p class="panel-kicker" id="level-kicker">Garden Bed 1</p>
+                <h2 id="level-title">Sunny Patch</h2>
+              </div>
+              <div class="metrics">
+                <div class="metric">
+                  <span>Score</span>
+                  <strong id="score-value">0</strong>
+                </div>
+                <div class="metric">
+                  <span>Target</span>
+                  <strong id="target-value">0</strong>
+                </div>
+                <div class="metric metric-words">
+                  <span>Words found</span>
+                  <strong id="words-value">0</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="board-frame">
+              <div class="board-corner corner-tl" aria-hidden="true"></div>
+              <div class="board-corner corner-tr" aria-hidden="true"></div>
+              <div class="board-corner corner-bl" aria-hidden="true"></div>
+              <div class="board-corner corner-br" aria-hidden="true"></div>
+
+              <div id="board" class="board" role="grid" aria-label="Letter garden grid"></div>
+
+              <div class="selection-trail" id="selection-trail" aria-hidden="true"></div>
+
+              <div class="win-overlay" id="win-overlay" hidden>
+                <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="win-title">
+                  <div class="win-symbol" aria-hidden="true">
+                    <svg viewBox="0 0 64 64">
+                      <ellipse cx="32" cy="44" rx="18" ry="8" fill="#a8e6a3"/>
+                      <path d="M32 12c-4 0-7 3-7 7s3 7 7 7 7-3 7-7-3-7-7-7Z" fill="#ffb347"/>
+                      <circle cx="32" cy="19" r="2" fill="#8fd694"/>
+                      <path d="M20 30c-3 0-5 2-5 5s2 5 5 5" fill="none" stroke="#66bb6a" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M44 30c3 0 5 2 5 5s-2 5-5 5" fill="none" stroke="#66bb6a" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <p class="panel-kicker">Garden bed complete!</p>
+                  <h3 id="win-title">Flowers in full bloom</h3>
+                  <div class="visitors" id="win-visitors" aria-label="Garden visitors"></div>
+                  <p class="win-summary" id="win-summary">You found <strong id="win-words">0</strong> words for <strong id="win-score">0</strong> points.</p>
+                  <div class="win-actions">
+                    <button class="primary-button" id="next-level-button" type="button">Next garden bed</button>
+                    <button class="secondary-button" id="replay-button" type="button">Replay</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lose-overlay" id="lose-overlay" hidden>
+                <div class="lose-card" role="dialog" aria-modal="true" aria-labelledby="lose-title">
+                  <div class="lose-symbol" aria-hidden="true">
+                    <svg viewBox="0 0 64 64">
+                      <ellipse cx="32" cy="44" rx="18" ry="8" fill="#ffccbc"/>
+                      <path d="M32 18c-3 0-5-2-5-5s2-5 5-5 5 2 5 5-2 5-5 5Z" fill="#ff8a65"/>
+                      <path d="M24 28l8 8M32 28l-8 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <p class="panel-kicker">Not enough nectar yet</p>
+                  <h3 id="lose-title">Keep planting words!</h3>
+                  <p class="lose-summary">You need <strong id="lose-need">0</strong> more points to complete this bed.</p>
+                  <div class="lose-actions">
+                    <button class="primary-button" id="try-again-button" type="button">Try again</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="board-controls">
+              <div class="control-buttons">
+                <button class="secondary-button" id="restart-button" type="button" title="Restart level (R)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 7M4 4v6h6" /></svg>
+                  Restart
+                </button>
+                <button class="secondary-button" id="shuffle-button" type="button" title="Shuffle letters (S)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12l4-4m0 0l4 4M6 8v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4m-16 0h16"/><path d="M22 12l-4 4m0 0l4 4M18 16V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12"/></svg>
+                  Shuffle
+                </button>
+                <button class="secondary-button" id="hint-button" type="button" title="Show a hint (H)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-1 .7-1.5 1.5-1.5 2.5h-4c0-1-.5-1.8-1.5-2.5Z" /></svg>
+                  Hint
+                </button>
+              </div>
+              <p class="keyboard-hint"><kbd>Click/drag</kbd> or <kbd>Type</kbd> letters <span>·</span> <kbd>Enter</kbd> submit <span>·</span> <kbd>Backspace</kbd> undo <span>·</span> <kbd>Esc</kbd> clear <span>·</span> <kbd>R</kbd> restart <span>·</span> <kbd>S</kbd> shuffle</p>
+            </div>
+          </section>
+
+          <aside class="panel guide-panel" aria-labelledby="guide-heading">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">The basics</p>
+                <h2 id="guide-heading">Grow your garden</h2>
+              </div>
+              <span class="guide-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z"/><path d="M12 6v6l4 4"/></svg>
+              </span>
+            </div>
+
+            <ol class="steps">
+              <li>
+                <span class="step-number">01</span>
+                <div><strong>Connect letters</strong><p>Click or drag adjacent letters (including diagonals) to form words. Minimum 3 letters.</p></div>
+              </li>
+              <li>
+                <span class="step-number">02</span>
+                <div><strong>Submit words</strong><p>Press Enter or click the last letter again to submit. Valid words make flowers bloom!</p></div>
+              </li>
+              <li>
+                <span class="step-number">03</span>
+                <div><strong>Reach the target</strong><p>Longer words give bonus nectar. Fill the garden bed to unlock the next one.</p></div>
+              </li>
+            </ol>
+
+            <div class="scoring">
+              <h3>Nectar rewards</h3>
+              <ul class="score-list">
+                <li><span>3–4 letters</span><strong>10 × length</strong></li>
+                <li><span>5 letters</span><strong>60 + bonus</strong></li>
+                <li><span>6 letters</span><strong>80 + bonus</strong></li>
+                <li><span>7+ letters</span><strong>120 + bonus</strong></li>
+              </ul>
+            </div>
+
+            <div class="keyboard-card">
+              <p>Keyboard shortcuts</p>
+              <div><kbd>Letters</kbd><span>type to select</span></div>
+              <div><kbd>Enter</kbd><span>submit word</span></div>
+              <div><kbd>Backspace</kbd><span>remove last</span></div>
+              <div><kbd>Esc</kbd><span>clear selection</span></div>
+              <div><kbd>R</kbd><span>restart</span> <kbd>S</kbd><span>shuffle</span> <kbd>H</kbd><span>hint</span></div>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <footer>
+        <span>Cultivated with care. No downloads needed.</span>
+        <span class="footer-status"><i></i> Pure HTML, CSS &amp; JS</span>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+      <button class="dialog-close" id="close-help-button" type="button" aria-label="Close instructions">×</button>
+      <p class="panel-kicker">Welcome to Word Garden</p>
+      <h2 id="help-title">Find words, watch flowers bloom</h2>
+      <p>Connect adjacent letters on the grid to form words. Each valid word makes your garden grow!</p>
+      <h3>How to play</h3>
+      <ul>
+        <li><strong>Click or drag</strong> to select adjacent letters (including diagonals).</li>
+        <li><strong>Type letters</strong> on your keyboard to build words quickly.</li>
+        <li><strong>Press Enter</strong> or click the last letter again to submit.</li>
+        <li><strong>Minimum 3 letters</strong> per word. No proper nouns, abbreviations, or hyphens.</li>
+        <li>Letters can only be used once per word.</li>
+      </ul>
+      <h3>Scoring</h3>
+      <ul>
+        <li>3–4 letters: 10 points × word length</li>
+        <li>5 letters: 60 points + length bonus</li>
+        <li>6 letters: 80 points + length bonus</li>
+        <li>7+ letters: 120 points + big bonus!</li>
+      </ul>
+      <p class="help-tip">💡 Stuck? Press <strong>H</strong> for a hint, or <strong>S</strong> to shuffle the garden.</p>
+      <button class="primary-button" id="start-playing-button" type="button">Start growing!</button>
+    </dialog>
+
+    <script src="js/dictionary.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>
