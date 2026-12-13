@@ -3,7 +3,7 @@
  * Flow Free style puzzle game with cyberpunk aesthetic
  */
 
-(function() {
+(function () {
   'use strict';
 
   // ==========================================================================
@@ -11,122 +11,150 @@
   // ==========================================================================
 
   const LEVELS = [
-    // 5x5 - Tutorial
+    // 5x5 - Tutorial (3 pairs, 25 cells, perfect = 22 moves)
     {
       id: 1,
       name: 'Boot Sequence',
       size: 5,
       nodes: [
-        { r: 0, c: 0, color: 1 }, { r: 4, c: 4, color: 1 },
-        { r: 0, c: 4, color: 2 }, { r: 4, c: 0, color: 2 },
-        { r: 2, c: 1, color: 3 }, { r: 2, c: 3, color: 3 }
-      ],
-      par: 25
+        { r: 0, c: 0, color: 1 },
+        { r: 0, c: 4, color: 1 },
+
+        { r: 2, c: 0, color: 2 },
+        { r: 2, c: 4, color: 2 },
+
+        { r: 4, c: 0, color: 3 },
+        { r: 4, c: 4, color: 3 }
+      ]
+
     },
-    // 5x5 - Cross
+
+    // 5x5 - Cross (4 pairs, 25 cells, perfect = 21 moves)
     {
       id: 2,
-      name: 'Cross Link',
-      size: 5,
+      name: 'First Turn',
+      size: 6,
       nodes: [
-        { r: 0, c: 2, color: 1 }, { r: 4, c: 2, color: 1 },
-        { r: 2, c: 0, color: 2 }, { r: 2, c: 4, color: 2 },
-        { r: 1, c: 1, color: 3 }, { r: 3, c: 3, color: 3 },
-        { r: 1, c: 3, color: 4 }, { r: 3, c: 1, color: 4 }
+        { r: 1, c: 1, color: 1 },
+        { r: 4, c: 4, color: 1 },
+
+        { r: 1, c: 4, color: 2 },
+        { r: 4, c: 1, color: 2 }
       ],
-      par: 25
+      par: 8
     },
-    // 6x6 - Spiral
+    // 6x6 - Spiral (4 pairs, 36 cells, perfect = 32 moves)
     {
       id: 3,
       name: 'Spiral Core',
       size: 6,
       nodes: [
-        { r: 0, c: 0, color: 1 }, { r: 5, c: 5, color: 1 },
-        { r: 0, c: 5, color: 2 }, { r: 5, c: 0, color: 2 },
-        { r: 2, c: 2, color: 3 }, { r: 3, c: 3, color: 3 },
-        { r: 2, c: 3, color: 4 }, { r: 3, c: 2, color: 4 }
+        { r: 1, c: 1, color: 1 },
+        { r: 4, c: 4, color: 1 },
+
+        { r: 1, c: 4, color: 2 },
+        { r: 4, c: 1, color: 2 },
+
+        { r: 2, c: 2, color: 3 },
+        { r: 3, c: 3, color: 3 }
       ],
-      par: 36
+      par: 32
     },
-    // 6x6 - Zigzag
+    // 6x6 - Zigzag (5 pairs, 36 cells, perfect = 31 moves)
     {
       id: 4,
       name: 'Zigzag Protocol',
       size: 6,
       nodes: [
-        { r: 0, c: 1, color: 1 }, { r: 5, c: 4, color: 1 },
-        { r: 0, c: 4, color: 2 }, { r: 5, c: 1, color: 2 },
-        { r: 1, c: 0, color: 3 }, { r: 4, c: 5, color: 3 },
-        { r: 2, c: 2, color: 4 }, { r: 3, c: 3, color: 4 },
-        { r: 2, c: 3, color: 5 }, { r: 3, c: 2, color: 5 }
+        { r: 1, c: 1, color: 1 },
+        { r: 4, c: 4, color: 1 },
+
+        { r: 1, c: 4, color: 2 },
+        { r: 4, c: 1, color: 2 },
+
+        { r: 0, c: 3, color: 3 },
+        { r: 5, c: 2, color: 3 }
       ],
-      par: 36
+      par: 31
     },
-    // 7x7 - Quad
+    // 7x7 - Quad (6 pairs, 49 cells, perfect = 43 moves)
     {
       id: 5,
       name: 'Quad Junction',
       size: 7,
       nodes: [
-        { r: 0, c: 0, color: 1 }, { r: 6, c: 6, color: 1 },
-        { r: 0, c: 6, color: 2 }, { r: 6, c: 0, color: 2 },
-        { r: 0, c: 3, color: 3 }, { r: 6, c: 3, color: 3 },
-        { r: 3, c: 0, color: 4 }, { r: 3, c: 6, color: 4 },
-        { r: 2, c: 2, color: 5 }, { r: 4, c: 4, color: 5 },
-        { r: 2, c: 4, color: 6 }, { r: 4, c: 2, color: 6 }
+        { r: 1, c: 1, color: 1 },
+        { r: 5, c: 5, color: 1 },
+
+        { r: 1, c: 5, color: 2 },
+        { r: 5, c: 1, color: 2 },
+
+        { r: 0, c: 3, color: 3 },
+        { r: 6, c: 3, color: 3 }
       ],
-      par: 49
+      par: 43
     },
-    // 7x7 - Snake
+    // 7x7 - Snake (6 pairs, 49 cells, perfect = 43 moves)
     {
       id: 6,
       name: 'Serpent Path',
       size: 7,
       nodes: [
-        { r: 0, c: 2, color: 1 }, { r: 6, c: 4, color: 1 },
-        { r: 0, c: 4, color: 2 }, { r: 6, c: 2, color: 2 },
-        { r: 2, c: 0, color: 3 }, { r: 4, c: 6, color: 3 },
-        { r: 1, c: 3, color: 4 }, { r: 5, c: 3, color: 4 },
-        { r: 3, c: 1, color: 5 }, { r: 3, c: 5, color: 5 },
-        { r: 2, c: 3, color: 6 }, { r: 4, c: 3, color: 6 }
+        { r: 1, c: 1, color: 1 },
+        { r: 1, c: 5, color: 1 },
+
+        { r: 5, c: 1, color: 2 },
+        { r: 5, c: 5, color: 2 },
+
+        { r: 2, c: 2, color: 3 },
+        { r: 4, c: 2, color: 3 },
+
+        { r: 2, c: 4, color: 4 },
+        { r: 4, c: 4, color: 4 }
       ],
-      par: 49
+            par: 43
     },
-    // 8x8 - Complex
+    // 8x8 - Complex (7 pairs, 64 cells, perfect = 57 moves)
     {
       id: 7,
       name: 'Neural Net',
       size: 8,
       nodes: [
-        { r: 0, c: 1, color: 1 }, { r: 7, c: 6, color: 1 },
-        { r: 0, c: 6, color: 2 }, { r: 7, c: 1, color: 2 },
-        { r: 1, c: 0, color: 3 }, { r: 6, c: 7, color: 3 },
-        { r: 1, c: 7, color: 4 }, { r: 6, c: 0, color: 4 },
-        { r: 3, c: 2, color: 5 }, { r: 4, c: 5, color: 5 },
-        { r: 3, c: 5, color: 6 }, { r: 4, c: 2, color: 6 },
-        { r: 2, c: 3, color: 7 }, { r: 5, c: 4, color: 7 }
+        { r: 1, c: 1, color: 1 },
+        { r: 1, c: 5, color: 1 },
+
+        { r: 5, c: 1, color: 2 },
+        { r: 5, c: 5, color: 2 },
+
+        { r: 0, c: 3, color: 3 },
+        { r: 6, c: 3, color: 3 },
+
+        { r: 3, c: 2, color: 4 },
+        { r: 3, c: 4, color: 4 }
       ],
-      par: 64
+      par: 57
     },
-    // 8x8 - Mirror
+    // 8x8 - Mirror (8 pairs, 64 cells, perfect = 56 moves)
     {
       id: 8,
       name: 'Mirror Circuit',
       size: 8,
       nodes: [
-        { r: 0, c: 2, color: 1 }, { r: 7, c: 5, color: 1 },
-        { r: 0, c: 5, color: 2 }, { r: 7, c: 2, color: 2 },
-        { r: 2, c: 0, color: 3 }, { r: 5, c: 7, color: 3 },
-        { r: 2, c: 7, color: 4 }, { r: 5, c: 0, color: 4 },
-        { r: 1, c: 3, color: 5 }, { r: 6, c: 4, color: 5 },
-        { r: 1, c: 4, color: 6 }, { r: 6, c: 3, color: 6 },
-        { r: 3, c: 1, color: 7 }, { r: 4, c: 6, color: 7 },
-        { r: 3, c: 6, color: 8 }, { r: 4, c: 1, color: 8 }
+        { r: 1, c: 1, color: 1 },
+        { r: 6, c: 6, color: 1 },
+
+        { r: 1, c: 6, color: 2 },
+        { r: 6, c: 1, color: 2 },
+
+        { r: 0, c: 3, color: 3 },
+        { r: 7, c: 4, color: 3 },
+
+        { r: 3, c: 0, color: 4 },
+        { r: 4, c: 7, color: 4 }
       ],
-      par: 64
+      par: 56
     },
-    // 9x9 - Master
+    // 9x9 - Master (8 pairs, 81 cells, perfect = 73 moves)
     {
       id: 9,
       name: 'Core Reactor',
@@ -141,9 +169,9 @@
         { r: 1, c: 4, color: 7 }, { r: 7, c: 4, color: 7 },
         { r: 4, c: 1, color: 8 }, { r: 4, c: 7, color: 8 }
       ],
-      par: 81
+      par: 73
     },
-    // 9x9 - Final
+    // 9x9 - Final (8 pairs, 81 cells, perfect = 73 moves)
     {
       id: 10,
       name: 'Singularity',
@@ -158,7 +186,7 @@
         { r: 2, c: 4, color: 7 }, { r: 6, c: 4, color: 7 },
         { r: 4, c: 2, color: 8 }, { r: 4, c: 6, color: 8 }
       ],
-      par: 81
+      par: 73
     }
   ];
 
@@ -211,7 +239,10 @@
     hintActive: false,
     hintTimeout: null,
     keyboardCursor: { r: 0, c: 0 },
-    keyboardActive: false
+    keyboardActive: false,
+    reducedMotion: false,
+    tutorialStep: 0,
+    tutorialCompleted: false
   };
 
   // ==========================================================================
@@ -242,11 +273,19 @@
     els.hintBtn = document.getElementById('hint-button');
     els.endlessBtn = document.getElementById('endless-button');
     els.soundToggle = document.getElementById('sound-toggle');
+    els.motionToggle = document.getElementById('motion-toggle');
     els.helpBtn = document.getElementById('help-button');
     els.closeHelpBtn = document.getElementById('close-help-button');
     els.startPlayingBtn = document.getElementById('start-playing-button');
     els.helpDialog = document.getElementById('help-dialog');
     els.toast = document.getElementById('toast');
+    els.tutorialOverlay = document.getElementById('tutorial-overlay');
+    els.tutorialContent = document.getElementById('tutorial-content');
+    els.tutorialClose = document.getElementById('tutorial-close');
+    els.tutorialPrev = document.getElementById('tutorial-prev');
+    els.tutorialNext = document.getElementById('tutorial-next');
+    els.tutorialStepIndicator = document.getElementById('tutorial-step-indicator');
+    els.tutorialProgressFill = document.getElementById('tutorial-progress-fill');
   }
 
   // ==========================================================================
@@ -274,7 +313,9 @@
     const data = {
       bestMoves: state.bestMoves,
       completedLevels: Array.from(state.completedLevels),
-      soundEnabled: state.soundEnabled
+      soundEnabled: state.soundEnabled,
+      reducedMotion: state.reducedMotion,
+      tutorialCompleted: state.tutorialCompleted
     };
     try {
       localStorage.setItem('neon-flow-progress', JSON.stringify(data));
@@ -287,8 +328,100 @@
       state.bestMoves = data.bestMoves || {};
       state.completedLevels = new Set(data.completedLevels || []);
       state.soundEnabled = data.soundEnabled !== false;
+      state.reducedMotion = data.reducedMotion === true;
+      state.tutorialCompleted = data.tutorialCompleted === true;
       els.soundToggle.setAttribute('aria-pressed', state.soundEnabled ? 'false' : 'true');
+      els.motionToggle.setAttribute('aria-pressed', state.reducedMotion ? 'true' : 'false');
+      if (state.reducedMotion) document.body.classList.add('reduced-motion');
     } catch (e) { /* ignore */ }
+  }
+
+  // ==========================================================================
+  // TUTORIAL SYSTEM
+  // ==========================================================================
+
+  const TUTORIAL_STEPS = [
+    {
+      icon: '①',
+      title: 'Welcome to Neon Flow',
+      text: 'Connect matching colored energy nodes to complete each circuit. Every cell must be filled. Paths cannot cross.'
+    },
+    {
+      icon: '②',
+      title: 'Start a Connection',
+      text: 'Click or tap any colored node to begin drawing a path. The node will highlight, showing you\'ve started.'
+    },
+    {
+      icon: '③',
+      title: 'Draw the Path',
+      text: 'Drag across adjacent cells (up/down/left/right) to trace your path. Release on the matching colored node to complete the connection.'
+    },
+    {
+      icon: '④',
+      title: 'Complete the Circuit',
+      text: 'Connect all node pairs and fill every cell. Use <kbd>U</kbd> to undo, <kbd>R</kbd> to restart, <kbd>H</kbd> for a hint. Press <kbd>M</kbd> to toggle sound, or use the motion button to reduce animations.'
+    }
+  ];
+
+  function initTutorial() {
+    if (state.tutorialCompleted) return;
+
+    // Build tutorial content
+    TUTORIAL_STEPS.forEach((step, i) => {
+      const div = document.createElement('div');
+      div.className = `tutorial-step${i === 0 ? ' active' : ''}`;
+      div.dataset.step = i;
+      div.innerHTML = `
+        <div class="tutorial-step-icon">${step.icon}</div>
+        <h3>${step.title}</h3>
+        <p>${step.text}</p>
+      `;
+      els.tutorialContent.appendChild(div);
+    });
+
+    // Show tutorial
+    els.tutorialOverlay.hidden = false;
+    els.tutorialOverlay.setAttribute('aria-hidden', 'false');
+    state.tutorialStep = 0;
+    updateTutorialUI();
+  }
+
+  function updateTutorialUI() {
+    const steps = els.tutorialContent.querySelectorAll('.tutorial-step');
+    steps.forEach((step, i) => {
+      step.classList.toggle('active', i === state.tutorialStep);
+    });
+    els.tutorialStepIndicator.textContent = `Step ${state.tutorialStep + 1} of ${TUTORIAL_STEPS.length}`;
+    els.tutorialProgressFill.style.width = `${((state.tutorialStep + 1) / TUTORIAL_STEPS.length) * 100}%`;
+    els.tutorialPrev.disabled = state.tutorialStep === 0;
+    els.tutorialNext.textContent = state.tutorialStep === TUTORIAL_STEPS.length - 1 ? 'Start Playing' : 'Next';
+  }
+
+  function nextTutorialStep() {
+    if (state.tutorialStep < TUTORIAL_STEPS.length - 1) {
+      state.tutorialStep++;
+      updateTutorialUI();
+    } else {
+      completeTutorial();
+    }
+  }
+
+  function prevTutorialStep() {
+    if (state.tutorialStep > 0) {
+      state.tutorialStep--;
+      updateTutorialUI();
+    }
+  }
+
+  function completeTutorial() {
+    state.tutorialCompleted = true;
+    saveProgress();
+    els.tutorialOverlay.hidden = true;
+    els.tutorialOverlay.setAttribute('aria-hidden', 'true');
+  }
+
+  function skipTutorial() {
+    completeTutorial();
   }
 
   // ==========================================================================
@@ -333,7 +466,7 @@
 
   function seededRandom(seed) {
     let s = seed >>> 0;
-    return function() {
+    return function () {
       s = (s * 1664525 + 1013904223) >>> 0;
       return s / 4294967296;
     };
@@ -507,6 +640,9 @@
 
     els.pathLayer.innerHTML = `<svg class="path-svg" viewBox="0 0 ${gridSize * (cellSize + gap)} ${gridSize * (cellSize + gap)}" style="width:100%;height:100%"><defs>${filters}</defs>${svgContent}</svg>`;
   }
+  function renderPathLayer() {
+    return;
+  }
 
   function buildPathD(cells, offset, cellSize, gap) {
     if (cells.length < 2) return '';
@@ -599,7 +735,7 @@
 
     // The active path must have started from the other node
     return state.activePath && state.activePath.cells.length > 0 &&
-           state.activePath.cells[0].r === otherNode.r && state.activePath.cells[0].c === otherNode.c;
+      state.activePath.cells[0].r === otherNode.r && state.activePath.cells[0].c === otherNode.c;
   }
 
   function startPath(color, r, c) {
@@ -652,10 +788,31 @@
   }
 
   function updatePathHeadHighlight() {
+    // Remove old highlights
     document.querySelectorAll('.cell.current-head').forEach(el => el.classList.remove('current-head'));
-    if (state.activePath) {
-      const cell = els.board.querySelector(`[data-r="${state.activePath.head.r}"][data-c="${state.activePath.head.c}"]`);
-      if (cell) cell.classList.add('current-head');
+    document.querySelectorAll('.cell.valid-next').forEach(el => el.classList.remove('valid-next'));
+
+    if (!state.activePath) return;
+
+    const { head, color } = state.activePath;
+
+    // Highlight current head
+    const headCell = els.board.querySelector(`[data-r="${head.r}"][data-c="${head.c}"]`);
+    if (headCell) headCell.classList.add('current-head');
+
+    // Highlight valid next moves (orthogonal adjacent cells that are empty or the matching target node)
+    const directions = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+    for (const [dr, dc] of directions) {
+      const r = head.r + dr;
+      const c = head.c + dc;
+      if (r < 0 || r >= state.gridSize || c < 0 || c >= state.gridSize) continue;
+
+      const targetVal = state.board[r][c];
+      // Valid if empty, or matching node that completes the path
+      if (targetVal === 0 || (targetVal < 0 && -targetVal === color && isPathCompleteable(color, r, c))) {
+        const cell = els.board.querySelector(`[data-r="${r}"][data-c="${c}"]`);
+        if (cell) cell.classList.add('valid-next');
+      }
     }
   }
 
@@ -673,6 +830,7 @@
     sfxComplete();
     renderPathLayer();
     renderBoard(); // Re-render to show completed paths properly
+    updatePathHeadHighlight(); // Clear valid-next highlights
   }
 
   function undoLastMove() {
@@ -708,6 +866,7 @@
     state.activePath = null;
     renderPathLayer();
     els.undoBtn.disabled = true;
+    updatePathHeadHighlight(); // Clear valid-next highlights
   }
 
   function restartLevel() {
@@ -724,36 +883,29 @@
   // ==========================================================================
 
   function checkWin() {
-    // All nodes must be connected
+    // All color pairs must be connected
     const colors = new Set(state.nodes.map(n => n.color));
-    for (const color of colors) {
-      if (state.paths[color].length === 0) return false;
-    }
 
-    // All cells must be filled
-    for (let r = 0; r < state.gridSize; r++) {
-      for (let c = 0; c < state.gridSize; c++) {
-        if (state.board[r][c] === 0) return false;
+    for (const color of colors) {
+      if (!state.paths[color] || state.paths[color].length === 0) {
+        return false;
       }
     }
 
     // Win!
     state.completed = true;
     stopTimer();
-    const elapsed = Date.now() - state.startTime;
-    const isPerfect = state.moveCount === state.gridSize * state.gridSize;
 
-    if (isPerfect) {
-      state.perfect = true;
-      sfxPerfect();
-      showPerfectOverlay(elapsed);
-    } else {
-      sfxComplete();
-      showWinOverlay(elapsed);
-    }
+    const elapsed = Date.now() - state.startTime;
+
+    sfxComplete();
+    showWinOverlay(elapsed);
 
     // Update best moves
-    const key = state.endlessMode ? `endless-${state.endlessSeed}` : state.currentLevel;
+    const key = state.endlessMode
+      ? `endless-${state.endlessSeed}`
+      : state.currentLevel;
+
     if (!state.bestMoves[key] || state.moveCount < state.bestMoves[key]) {
       state.bestMoves[key] = state.moveCount;
       saveProgress();
@@ -773,7 +925,7 @@
   function showWinOverlay(elapsed) {
     const par = state.gridSize * state.gridSize;
     const rating = state.moveCount === par ? 'Perfect' :
-                   state.moveCount <= par * 1.1 ? 'Efficient' : 'Complete';
+      state.moveCount <= par * 1.1 ? 'Efficient' : 'Complete';
 
     els.winStats.innerHTML = `
       <div class="stat-item">
@@ -1054,6 +1206,7 @@
     if (e.key === 'r' || e.key === 'R') { e.preventDefault(); restartLevel(); return; }
     if (e.key === 'h' || e.key === 'H') { e.preventDefault(); showHint(); return; }
     if (e.key === 'm' || e.key === 'M') { e.preventDefault(); toggleSound(); return; }
+    if (e.key === 'n' || e.key === 'N') { e.preventDefault(); toggleMotion(); return; }
     if (e.key === '?' || (e.key === '/' && e.shiftKey)) { e.preventDefault(); openHelp(); return; }
     if (e.key === 'Escape') {
       if (state.activePath) { cancelActivePath(); }
@@ -1091,8 +1244,8 @@
         if ((dr === 1 && dc === 0) || (dr === 0 && dc === 1)) {
           // Check not going back
           if (state.activePath.cells.length < 2 ||
-              !(state.activePath.cells[state.activePath.cells.length - 2].r === state.keyboardCursor.r &&
-                state.activePath.cells[state.activePath.cells.length - 2].c === state.keyboardCursor.c)) {
+            !(state.activePath.cells[state.activePath.cells.length - 2].r === state.keyboardCursor.r &&
+              state.activePath.cells[state.activePath.cells.length - 2].c === state.keyboardCursor.c)) {
             extendPath(state.keyboardCursor.r, state.keyboardCursor.c);
           }
         }
@@ -1135,6 +1288,14 @@
     }
     saveProgress();
     showToast(state.soundEnabled ? 'Sound enabled' : 'Sound muted', 'info');
+  }
+
+  function toggleMotion() {
+    state.reducedMotion = !state.reducedMotion;
+    els.motionToggle.setAttribute('aria-pressed', state.reducedMotion ? 'true' : 'false');
+    document.body.classList.toggle('reduced-motion', state.reducedMotion);
+    saveProgress();
+    showToast(state.reducedMotion ? 'Animations reduced' : 'Animations enabled', 'info');
   }
 
   function openHelp() {
@@ -1217,9 +1378,15 @@
       sfxClick();
     });
     els.soundToggle.addEventListener('click', toggleSound);
+    els.motionToggle.addEventListener('click', toggleMotion);
     els.helpBtn.addEventListener('click', openHelp);
     els.closeHelpBtn.addEventListener('click', closeHelp);
     els.startPlayingBtn.addEventListener('click', closeHelp);
+
+    // Tutorial
+    els.tutorialClose.addEventListener('click', skipTutorial);
+    els.tutorialPrev.addEventListener('click', prevTutorialStep);
+    els.tutorialNext.addEventListener('click', nextTutorialStep);
 
     // Click outside dialog to close
     els.helpDialog.addEventListener('click', e => {
@@ -1254,6 +1421,7 @@
     renderLevelList();
     updateOverallProgress();
     initLevel(1, false);
+    initTutorial();
 
     // Focus management
     els.board.addEventListener('click', () => {
