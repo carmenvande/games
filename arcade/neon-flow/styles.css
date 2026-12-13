@@ -249,6 +249,9 @@ img, svg { display: block; max-width: 100%; }
 .icon-button[aria-pressed="true"] .sound-on-icon { display: none; }
 .icon-button:not([aria-pressed="true"]) .sound-off-icon { display: none; }
 
+.icon-button[aria-pressed="true"] .motion-on-icon { display: none; }
+.icon-button:not([aria-pressed="true"]) .motion-off-icon { display: none; }
+
 .quiet-button span { font-size: 0.875rem; font-weight: 500; }
 
 @media (max-width: 520px) {
@@ -279,6 +282,10 @@ img, svg { display: block; max-width: 100%; }
 }
 
 .eyebrow span { animation: pulse 2s ease-in-out infinite; }
+
+body.reduced-motion .eyebrow span {
+  animation: none;
+}
 
 @keyframes pulse {
   0%, 100% { opacity: 1; }
@@ -536,6 +543,10 @@ img, svg { display: block; max-width: 100%; }
   animation: node-pulse 1.5s ease-in-out infinite;
 }
 
+body.reduced-motion .tip-node {
+  animation: none;
+}
+
 @keyframes node-pulse {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.2); opacity: 0.6; }
@@ -746,6 +757,10 @@ img, svg { display: block; max-width: 100%; }
 }
 
 .cell.node::after {
+  display: none;
+}
+
+/* .cell.node::after {
   content: '';
   position: absolute;
   inset: -2px;
@@ -753,6 +768,10 @@ img, svg { display: block; max-width: 100%; }
   border: 2px solid currentColor;
   animation: node-ring 2s ease-out infinite;
   pointer-events: none;
+} */
+
+body.reduced-motion .cell.node::after {
+  animation: none;
 }
 
 @keyframes node-ring {
@@ -765,10 +784,7 @@ img, svg { display: block; max-width: 100%; }
   height: 60%;
   border-radius: 50%;
   background: currentColor;
-  box-shadow:
-    0 0 12px currentColor,
-    0 0 24px currentColor,
-    inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 6px currentColor;
   position: relative;
   z-index: 1;
   transition: transform var(--transition-fast);
@@ -796,8 +812,7 @@ img, svg { display: block; max-width: 100%; }
 }
 
 .cell.current-head {
-  box-shadow: 0 0 0 2px var(--accent-cyan), 0 0 16px var(--glow-cyan);
-  animation: head-pulse 1s ease-in-out infinite;
+  box-shadow: 0 0 0 2px var(--accent-cyan);
 }
 
 @keyframes head-pulse {
@@ -805,9 +820,22 @@ img, svg { display: block; max-width: 100%; }
   50% { box-shadow: 0 0 0 4px var(--accent-cyan), 0 0 24px var(--glow-cyan); }
 }
 
+.cell.valid-next {
+  box-shadow: inset 0 0 0 2px var(--accent-orange), 0 0 8px rgba(255, 159, 28, 0.4);
+}
+
+body.reduced-motion .cell.valid-next {
+  box-shadow: inset 0 0 0 2px var(--accent-orange);
+}
+
 .cell.hint-highlight {
   animation: hint-flash 1s ease-in-out 3;
   z-index: 10;
+}
+
+body.reduced-motion .cell.hint-highlight {
+  animation: none;
+  box-shadow: 0 0 0 4px var(--accent-orange);
 }
 
 @keyframes hint-flash {
@@ -876,6 +904,10 @@ img, svg { display: block; max-width: 100%; }
 .perfect-symbol {
   font-size: 48px;
   animation: spark 1s ease-in-out infinite;
+}
+
+body.reduced-motion .perfect-symbol {
+  animation: none;
 }
 
 @keyframes spark {
@@ -1046,6 +1078,163 @@ img, svg { display: block; max-width: 100%; }
 .keyboard-card span { color: var(--fg-secondary); }
 
 /* ==========================================================================
+   Reduced Motion Override
+   ========================================================================== */
+/* Individual animations are disabled via specific rules below.
+   This section kept for reference. */
+
+/* ==========================================================================
+   Tutorial Overlay
+   ========================================================================== */
+.tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gap);
+}
+
+.tutorial-overlay[hidden] {
+  display: none !important;
+}
+
+.tutorial-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 10, 18, 0.9);
+  backdrop-filter: blur(8px);
+}
+
+.tutorial-card {
+  position: relative;
+  background: var(--bg-panel);
+  border: 1px solid var(--accent-cyan);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  max-width: 480px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px var(--glow-cyan);
+  animation: tutorial-in 0.3s ease-out;
+}
+
+@keyframes tutorial-in {
+  from { opacity: 0; transform: scale(0.95) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.tutorial-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  font-size: 1.5rem;
+  color: var(--fg-muted);
+  transition: all var(--transition-fast);
+}
+
+.tutorial-close:hover {
+  background: var(--bg-panel-hover);
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
+.tutorial-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tutorial-progress-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--bg-elevated);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#tutorial-progress-fill {
+  display: block;
+  height: 100%;
+  width: 25%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+  border-radius: 2px;
+  transition: width var(--transition-base);
+}
+
+.tutorial-content {
+  min-height: 200px;
+}
+
+.tutorial-step {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.tutorial-step.active {
+  display: flex;
+}
+
+.tutorial-step-icon {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  border-radius: 50%;
+  color: var(--bg-deep);
+  font-size: 2rem;
+}
+
+.tutorial-step h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.tutorial-step p {
+  margin: 0;
+  color: var(--fg-secondary);
+  line-height: 1.6;
+  max-width: 360px;
+}
+
+.tutorial-step kbd {
+  font-size: 0.85em;
+}
+
+.tutorial-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.tutorial-actions .primary-button,
+.tutorial-actions .secondary-button {
+  flex: 1;
+}
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 footer {
@@ -1072,6 +1261,10 @@ footer {
   background: var(--accent-green);
   border-radius: 50%;
   animation: status-blink 2s ease-in-out infinite;
+}
+
+body.reduced-motion .footer-status i {
+  animation: none;
 }
 
 @keyframes status-blink {
