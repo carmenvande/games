@@ -112,7 +112,7 @@
         { r: 2, c: 4, color: 4 },
         { r: 4, c: 4, color: 4 }
       ],
-            par: 43
+      par: 43
     },
     // 8x8 - Complex (7 pairs, 64 cells, perfect = 57 moves)
     {
@@ -141,16 +141,19 @@
       size: 8,
       nodes: [
         { r: 1, c: 1, color: 1 },
-        { r: 6, c: 6, color: 1 },
+        { r: 1, c: 6, color: 1 },
 
-        { r: 1, c: 6, color: 2 },
         { r: 6, c: 1, color: 2 },
+        { r: 6, c: 6, color: 2 },
 
-        { r: 0, c: 3, color: 3 },
-        { r: 7, c: 4, color: 3 },
+        { r: 2, c: 2, color: 3 },
+        { r: 5, c: 2, color: 3 },
 
-        { r: 3, c: 0, color: 4 },
-        { r: 4, c: 7, color: 4 }
+        { r: 2, c: 5, color: 4 },
+        { r: 5, c: 5, color: 4 },
+
+        { r: 3, c: 3, color: 5 },
+        { r: 4, c: 4, color: 5 }
       ],
       par: 56
     },
@@ -158,16 +161,22 @@
     {
       id: 9,
       name: 'Core Reactor',
-      size: 9,
+      size: 8,
       nodes: [
-        { r: 0, c: 0, color: 1 }, { r: 8, c: 8, color: 1 },
-        { r: 0, c: 8, color: 2 }, { r: 8, c: 0, color: 2 },
-        { r: 0, c: 4, color: 3 }, { r: 8, c: 4, color: 3 },
-        { r: 4, c: 0, color: 4 }, { r: 4, c: 8, color: 4 },
-        { r: 2, c: 2, color: 5 }, { r: 6, c: 6, color: 5 },
-        { r: 2, c: 6, color: 6 }, { r: 6, c: 2, color: 6 },
-        { r: 1, c: 4, color: 7 }, { r: 7, c: 4, color: 7 },
-        { r: 4, c: 1, color: 8 }, { r: 4, c: 7, color: 8 }
+        { r: 1, c: 1, color: 1 },
+        { r: 1, c: 6, color: 1 },
+
+        { r: 6, c: 1, color: 2 },
+        { r: 6, c: 6, color: 2 },
+
+        { r: 2, c: 3, color: 3 },
+        { r: 5, c: 3, color: 3 },
+
+        { r: 2, c: 4, color: 4 },
+        { r: 5, c: 4, color: 4 },
+
+        { r: 3, c: 2, color: 5 },
+        { r: 4, c: 5, color: 5 }
       ],
       par: 73
     },
@@ -177,14 +186,20 @@
       name: 'Singularity',
       size: 9,
       nodes: [
-        { r: 0, c: 3, color: 1 }, { r: 8, c: 5, color: 1 },
-        { r: 0, c: 5, color: 2 }, { r: 8, c: 3, color: 2 },
-        { r: 3, c: 0, color: 3 }, { r: 5, c: 8, color: 3 },
-        { r: 3, c: 8, color: 4 }, { r: 5, c: 0, color: 4 },
-        { r: 1, c: 1, color: 5 }, { r: 7, c: 7, color: 5 },
-        { r: 1, c: 7, color: 6 }, { r: 7, c: 1, color: 6 },
-        { r: 2, c: 4, color: 7 }, { r: 6, c: 4, color: 7 },
-        { r: 4, c: 2, color: 8 }, { r: 4, c: 6, color: 8 }
+        { r: 1, c: 1, color: 1 },
+        { r: 1, c: 7, color: 1 },
+
+        { r: 7, c: 1, color: 2 },
+        { r: 7, c: 7, color: 2 },
+
+        { r: 2, c: 2, color: 3 },
+        { r: 6, c: 2, color: 3 },
+
+        { r: 2, c: 6, color: 4 },
+        { r: 6, c: 6, color: 4 },
+
+        { r: 4, c: 3, color: 5 },
+        { r: 4, c: 5, color: 5 }
       ],
       par: 73
     }
@@ -359,7 +374,7 @@
     {
       icon: '④',
       title: 'Complete the Circuit',
-      text: 'Connect all node pairs and fill every cell. Use <kbd>U</kbd> to undo, <kbd>R</kbd> to restart, <kbd>H</kbd> for a hint. Press <kbd>M</kbd> to toggle sound, or use the motion button to reduce animations.'
+      text: 'Connect all matching pairs without crossing paths. Use <kbd>R</kbd> to restart and <kbd>H</kbd> for a hint. Press <kbd>M</kbd> to toggle sound, or use the motion button to reduce animations.'
     }
   ];
 
@@ -1368,7 +1383,7 @@
 
     // Buttons
     els.restartBtn.addEventListener('click', restartLevel);
-    els.undoBtn.addEventListener('click', undoLastMove);
+    // els.undoBtn.addEventListener('click', undoLastMove);
     els.hintBtn.addEventListener('click', showHint);
     els.nextLevelBtn.addEventListener('click', nextLevel);
     els.perfectNextBtn.addEventListener('click', nextLevel);
