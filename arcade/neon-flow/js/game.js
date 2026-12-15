@@ -1055,7 +1055,7 @@
     updateMoveCount();
     updateBestDisplay();
     els.timeValue.textContent = '0:00';
-    els.undoBtn.disabled = true;
+    // els.undoBtn.disabled = true;
     renderLevelList();
     updateOverallProgress();
   }
